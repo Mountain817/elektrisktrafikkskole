@@ -1182,6 +1182,29 @@ input,select,textarea{font-size:17px}
   .card,.pkg,.loc,.form,.fees{padding-left:18px;padding-right:18px}
   .final{padding-left:22px;padding-right:22px}
 }
+/* --- Omtaler -------------------------------------------------- */
+.rvw__head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-bottom:clamp(26px,3.5vw,42px)}
+.rvw__score{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:var(--r-l);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-s);text-decoration:none;color:var(--navy)}
+.rvw__score:hover,.rvw__score:focus-visible{border-color:var(--turq)}
+.rvw__num{font-size:2.3rem;font-weight:780;letter-spacing:-.03em;line-height:1}
+.rvw__meta{display:flex;flex-direction:column;gap:4px;font-size:.84rem;color:var(--text-soft);max-width:22ch;line-height:1.35}
+.rvw__stars{display:flex;gap:2px;color:#F2A900}
+.rvw__c{margin:0;padding:24px;display:flex;flex-direction:column;gap:14px;height:100%}
+.rvw__q{margin:0;flex:1}
+.rvw__q p{margin:0;color:var(--navy);line-height:1.55}
+.rvw__by{display:flex;flex-direction:column;gap:2px;font-size:.88rem;padding-top:12px;border-top:1px solid var(--line)}
+.rvw__by span{color:var(--text-soft);font-size:.8rem}
+@media(max-width:640px){.rvw__score{width:100%}.rvw__grid > :nth-child(n+4){display:none}}
+.replyline{display:flex;align-items:center;gap:8px;margin:4px 0 12px;font-size:.9rem;font-weight:600;color:var(--turq-ink)}
+.replyline svg{flex:none}
+.hero__note{flex-wrap:wrap;row-gap:2px}
+@media(max-width:640px){.hero__note > span[aria-hidden]{display:none}.hero__note{column-gap:0;flex-direction:column;align-items:flex-start}}
+.hero__rating{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;font:inherit;color:var(--navy);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.hero__rating:hover,.hero__rating:focus-visible{text-decoration-color:var(--turq)}
+.hero__stars{display:inline-flex;gap:1px;color:#F2A900}
+.navtag{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#E6F7F8;color:var(--turq-ink);font-size:.66rem;font-weight:740;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
+.navtag[hidden]{display:none}
+@media(max-width:1240px){.nav .navtag{display:none}}
 /* Lange norske ord skal aldri sprenge kolonnen */
 h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
 @media print{.hdr,.mbar,.cookie,.ovl{display:none!important}}
@@ -1202,7 +1225,7 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
       <a href="#/opplaeringen" data-nav="opplaeringen">Opplæringen</a>
       <a href="#/om-oss" data-nav="om-oss">Om oss</a>
       <a href="#/laererne" data-nav="laererne">Lærerne</a>
-      <a href="#/gavekort" data-nav="gavekort">Gavekort</a>
+      <a href="#/gavekort" data-nav="gavekort">Gavekort<span class="navtag" data-season hidden>Julegave</span></a>
       <a href="#/kontakt" data-nav="kontakt">Kontakt</a>
     </nav>
 
@@ -1226,7 +1249,7 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
     <a href="#/laererne" data-nav="laererne">Lærerne</a>
     <a href="#/kontakt" data-nav="kontakt">Kontakt</a>
     <a href="#/faq" data-nav="faq">Ofte stilte spørsmål</a>
-    <a href="#/gavekort" data-nav="gavekort">Gavekort</a>
+    <a href="#/gavekort" data-nav="gavekort">Gavekort<span class="navtag" data-season hidden>Julegave</span></a>
     <a href="https://tabs.no/start" data-student-portal target="_blank" rel="noopener">Elevside – logg inn</a>
     <a class="btn btn--primary btn--wide" href="#/kontakt" data-cta="mobilmeny">Kontakt oss</a>
   </div>
@@ -1252,7 +1275,7 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
         </a>
         <a class="btn btn--ghost" href="#/priser">Se priser</a>
       </div>
-      <p class="hero__note"><span id="heroNote">Opplæring med automatgir</span></p>
+      <p class="hero__note"><button type="button" class="hero__rating" data-scrollto="#rvwH"><span class="hero__stars"><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><b>4,9</b> på Google – se hva elevene sier</button> <span aria-hidden="true">·</span> <span id="heroNote">Opplæring med automatgir</span></p>
     </div>
     <div class="hero__media">
       <div class="hero__frame">
@@ -1419,6 +1442,60 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
     </div>
     <div class="grid-3t" id="teamPreview"></div>
     <p class="rv" style="margin-top:26px"><a class="btn btn--dark" href="#/laererne">Møt alle lærerne</a></p>
+  </div>
+</section>
+
+<!-- ============ FORSIDE: OMTALER ============
+     Ekte Google-omtaler av T. Solbakken Trafikkskole (søsterskolen, samme eier),
+     der elevene nevner lærere som også underviser her. Hentet ordrett fra
+     tsolbakken.no/om-oss/kundeomtaler/ i desember 2026 (noen er forkortet, og
+     etternavn er kortet ned til forbokstav). Tallene oppdateres ved behov. -->
+<section class="section rvw" aria-labelledby="rvwH">
+  <div class="wrap">
+    <div class="rvw__head rv">
+      <div class="head" style="margin-bottom:0">
+        <p class="eyebrow"><span class="charge" aria-hidden="true"><i></i><i></i><i></i></span> Omtaler</p>
+        <h2 id="rvwH">Elevene om lærerne våre</h2>
+        <p class="lead">Flere av lærerne våre underviser også hos T. Solbakken Trafikkskole i Åsane – søsterskolen vår siden 1996. Dette skriver elevene deres på Google.</p>
+      </div>
+      <a class="rvw__score" href="https://tsolbakken.no/om-oss/kundeomtaler/" target="_blank" rel="noopener">
+        <span class="rvw__num">4,9</span>
+        <span class="rvw__meta"><span class="rvw__stars" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+        <span>605 Google-omtaler av T.&nbsp;Solbakken Trafikkskole</span></span>
+      </a>
+    </div>
+    <div class="grid-3t rvw__grid">
+      <figure class="card rvw__c rv" style="--rv-i:0">
+        <div class="rvw__stars" role="img" aria-label="5 av 5 stjerner"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
+        <blockquote class="rvw__q"><p>«Jeg hadde kjøretimer med Terje Solbakken. Veldig fornøyd. Her får du virkelig god opplæring. Jeg fikk bestått på første oppkjøring og det var på grunn av Terje.»</p></blockquote>
+        <figcaption class="rvw__by"><b>Maren M.</b><span>Google · september 2026 · om Terje</span></figcaption>
+      </figure>
+      <figure class="card rvw__c rv" style="--rv-i:1">
+        <div class="rvw__stars" role="img" aria-label="5 av 5 stjerner"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
+        <blockquote class="rvw__q"><p>«Anbefaler å velge Lise dersom du skal ta lappen. Hun er tvers gjennom god, godt humør, rolig, avbalansert og samtidig skikkelig flink til å lære bort sine kunnskaper.»</p></blockquote>
+        <figcaption class="rvw__by"><b>Monica L.</b><span>Google · mars 2026 · om Lise</span></figcaption>
+      </figure>
+      <figure class="card rvw__c rv" style="--rv-i:2">
+        <div class="rvw__stars" role="img" aria-label="5 av 5 stjerner"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
+        <blockquote class="rvw__q"><p>«Jeg er svært fornøyd med «gjengen» ved T. Solbakken kjøreskole: Mottakelse på telefonen, informasjonen, opplegget, og kjøretimene med Rune!»</p></blockquote>
+        <figcaption class="rvw__by"><b>Tore (79)</b><span>Google · februar 2026 · om Rune</span></figcaption>
+      </figure>
+      <figure class="card rvw__c rv" style="--rv-i:0">
+        <div class="rvw__stars" role="img" aria-label="5 av 5 stjerner"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
+        <blockquote class="rvw__q"><p>«Alltid blide og imøtekommende! En ekstra stor takk til Janicke, som alltid svarer raskt på alle spørsmål en måtte ha! Og til kjørelærer Anette, for super oppfølging og konstruktive tilbakemeldinger, som hjalp meg frem til målet!»</p></blockquote>
+        <figcaption class="rvw__by"><b>Beate S.</b><span>Google · november 2025 · om Janicke og Annette</span></figcaption>
+      </figure>
+      <figure class="card rvw__c rv" style="--rv-i:1">
+        <div class="rvw__stars" role="img" aria-label="5 av 5 stjerner"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
+        <blockquote class="rvw__q"><p>«Eg er veldig fornøyd med Terje Solbakken trafikkskole og kjørelærer Rune Berteussen. Det har vært god informasjon, og tilpasset opplæring etter mine behov.»</p></blockquote>
+        <figcaption class="rvw__by"><b>Tove O.</b><span>Google · november 2025 · om Rune</span></figcaption>
+      </figure>
+      <figure class="card rvw__c rv" style="--rv-i:2">
+        <div class="rvw__stars" role="img" aria-label="5 av 5 stjerner"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
+        <blockquote class="rvw__q"><p>«Det har vært fantastisk lærerikt, kjørelæreren min Lise har vært ekstremt flink og hjulpet meg godt til å tilpasse og gjøre meg selv bedre på det som har trengt.»</p></blockquote>
+        <figcaption class="rvw__by"><b>Nicolas M.</b><span>Google · juni 2026 · om Lise</span></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -1843,6 +1920,7 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
             <input id="f-nettsted" name="nettsted" type="text" tabindex="-1" autocomplete="off">
           </div>
 
+          <p class="replyline"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.6V8l2.3 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-reply>Vi svarer innen én arbeidsdag.</span></p>
           <button class="btn btn--primary btn--wide" type="submit">Send forespørsel</button>
           <!-- Én personvernsetning, ikke to. Personvernkontakten står i den
                juridiske modalen, som lenken under åpner. -->
@@ -1983,6 +2061,7 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
             <input id="g-nettsted" name="nettsted" type="text" tabindex="-1" autocomplete="off">
           </div>
 
+          <p class="replyline"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.6V8l2.3 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-reply>Vi svarer innen én arbeidsdag.</span></p>
           <button class="btn btn--primary btn--wide" type="submit" id="gcSubmit">Bestill gavekort</button>
           <p class="consent-line">Opplysningene brukes bare til å behandle bestillingen av gavekortet. <button type="button" class="linkbtn" data-legal="privacy" style="color:var(--turq-ink)">Les mer om personvern</button>.</p>
           <p class="formstatus" id="giftStatus" role="status" aria-live="polite"></p>
@@ -2631,7 +2710,7 @@ const SITE_CONFIG = {
         ["Sikkerhetskurs på vei", 10800],
         ["Leie av bil til førerprøve", 3120]
       ],
-      /* TODO_CLIENT: bekreft at de samme pakkerabattene gjelder i Bergen. */
+      /* Samme pakkerabatter som i Grimstad (bekreftet desember 2026). */
       packages: [
         { id: "pakke1", name: "Pakke 1", lessons: 9,  discount: 550,  badge: "",         expectedTotal: 29320 },
         { id: "pakke2", name: "Pakke 2", lessons: 14, discount: 750,  badge: "Anbefalt", expectedTotal: 33570 },
@@ -2740,6 +2819,10 @@ const SITE_CONFIG = {
      Tekstene under er forslag. Gyldighet og angrerett MÅ bekreftes av
      skolen før publisering (legges også inn i TABS: Skoleinnstillinger ->
      Elevside og web, slik at PDF-en og nettsiden sier det samme). */
+  /* Svartidsløftet som vises over skjemaknappene og i takkemeldingene.
+     Endre teksten her hvis løftet endres – den brukes alle steder. */
+  replyPromise: "Vi svarer innen én arbeidsdag.",
+
   giftCard: {
     enabled: true,
     mode: "request",
@@ -2762,7 +2845,7 @@ const SITE_CONFIG = {
     redeem: "Mottakeren oppgir gavekortet når første time bestilles, så trekkes beløpet fra.",
     withdrawal: "Du har 14 dagers angrerett fra kjøpet, så lenge gavekortet ikke er tatt i bruk.", // BEKREFT
     requestIntro: "Fyll ut skjemaet, så sender vi deg betalingsinformasjon. Når betalingen er mottatt, får du gavekortet på e-post.",
-    requestThanks: "Takk for bestillingen! Vi sender deg betalingsinformasjon på e-post så snart bestillingen er behandlet."
+    requestThanks: "Takk for bestillingen! Du får betalingsinformasjon på e-post innen én arbeidsdag."
   },
 
   /* ---------- OFTE STILTE SPØRSMÅL ---------- */
@@ -2848,7 +2931,7 @@ function esc(s){
     .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
     .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 }
-/* Norsk prisformat: 25 505 kr (hardt mellomrom, brekker aldri linjen). */
+/* Norsk prisformat: 25 750 kr (hardt mellomrom, brekker aldri linjen). */
 function kr(n){
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0") + "\u00A0kr";
 }
@@ -4288,6 +4371,9 @@ function initForm(){
     const tooFast = (Date.now() - formLoadedAt) / 1000 < (SITE_CONFIG.integrations.minFormSeconds || 3);
     if ((hp && hp.value) || tooFast){
       status.textContent = "Vi klarte ikke å behandle skjemaet. Ring oss gjerne, eller prøv igjen om et øyeblikk.";
+      /* Avvist innsending: stopp submit-hendelsen her, så Google Ads / GTM
+         ikke teller den som en konvertering (gtm.formSubmit). */
+      e.stopPropagation();
       status.className = "formstatus bad is-on";
       return;
     }
@@ -4304,6 +4390,9 @@ function initForm(){
     if (!okNavn || !okTlf || !okPost){
       const bad = $(!okNavn ? "#f-navn" : (!okTlf ? "#f-tlf" : "#f-epost"));
       status.textContent = "Kontroller feltene som er merket, og prøv igjen.";
+      /* Avvist innsending: stopp submit-hendelsen her, så Google Ads / GTM
+         ikke teller den som en konvertering (gtm.formSubmit). */
+      e.stopPropagation();
       status.className = "formstatus bad is-on";
       /* Feltet rulles fram før tastaturet åpnes, slik at både feltet og
          feilmeldingen står synlig over tastaturet på telefon. */
@@ -4342,7 +4431,7 @@ function initForm(){
       }).then(() => {
         form.reset();
         $("#f-avdeling").value = STATE.location;
-        status.textContent = "Takk! Forespørselen er sendt. Vi tar kontakt med deg. Referanse: " + payload.lead_reference;
+        status.textContent = "Takk! Forespørselen er sendt. " + (val(SITE_CONFIG.replyPromise) || "Vi tar kontakt med deg.") + " Referanse: " + payload.lead_reference;
         status.className = "formstatus ok is-on";
         /* Bekreftet innsending – kun her. */
         track("contact_form_submitted", {
@@ -4574,6 +4663,9 @@ function initGiftForm(){
     const tooFast = (Date.now() - loadedAt) / 1000 < (SITE_CONFIG.integrations.minFormSeconds || 3);
     if ((hp && hp.value) || tooFast){
       status.textContent = "Vi klarte ikke å behandle bestillingen. Prøv igjen om et øyeblikk, eller ring oss.";
+      /* Avvist innsending: stopp submit-hendelsen her, så Google Ads / GTM
+         ikke teller den som en konvertering (gtm.formSubmit). */
+      e.stopPropagation();
       status.className = "formstatus bad is-on";
       return;
     }
@@ -4593,6 +4685,9 @@ function initGiftForm(){
     const bad = checks.filter(c => !c[2])[0];
     if (bad){
       status.textContent = "Kontroller feltene som er merket, og prøv igjen.";
+      /* Avvist innsending: stopp submit-hendelsen her, så Google Ads / GTM
+         ikke teller den som en konvertering (gtm.formSubmit). */
+      e.stopPropagation();
       status.className = "formstatus bad is-on";
       const el = $(bad[0]);
       if (el){
@@ -4908,6 +5003,21 @@ function initConsentUi(){
    ================================================== */
 (function init(){
   $("#yr").textContent = new Date().getFullYear();
+  /* «Julegave»-merket på Gavekort i menyen vises bare i november og desember. */
+  const month = new Date().getMonth();
+  $$("[data-season]").forEach(el => { el.hidden = !(month === 10 || month === 11); });
+  /* Knapper som ruller til en seksjon på forsiden (uten å endre adressen). */
+  $$("[data-scrollto]").forEach(b => b.addEventListener("click", () => {
+    const t = $(b.getAttribute("data-scrollto"));
+    if (!t) return;
+    const y = t.getBoundingClientRect().top + window.scrollY - (($("#hdr") || {}).offsetHeight || 0) - 16;
+    window.scrollTo({ top: y, behavior: reducedMotion() ? "auto" : "smooth" });
+    track("reviews_link_clicked", { from: "hero" });
+  }));
+  const reply = val(SITE_CONFIG.replyPromise);
+  $$("[data-reply]").forEach(el => {
+    if (reply) el.textContent = reply; else el.closest(".replyline").hidden = true;
+  });
 
   const saved = readConsent();
   if (saved){
