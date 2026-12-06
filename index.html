@@ -273,6 +273,8 @@ ul{margin:0;padding:0;list-style:none}
 @media(max-width:520px){
   h1,h2,h3,.lead{-webkit-hyphens:auto;hyphens:auto}
 }
+/* … men stedsnavn deles aldri («Grim-stad»). */
+.nohy,h1 span[id*="Loc"],h2 span[id*="Loc"]{-webkit-hyphens:manual;hyphens:manual;white-space:nowrap}
 
 /* --- Hero --------------------------------------------------- */
 .hero{position:relative;background:linear-gradient(168deg,var(--white) 0%,var(--ice) 52%,var(--ice-2) 100%);overflow:hidden}
@@ -818,7 +820,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}
 .ftr__top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
 @media(max-width:900px){.ftr__top{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ftr__top{grid-template-columns:1fr}}
-.ftr h4{color:#fff;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+.ftr h2{color:#fff;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
 .ftr a{color:#B9D0DD;text-decoration:none;overflow-wrap:anywhere}
 .ftr a:hover{color:#fff;text-decoration:underline}
 .ftr ul{display:grid;gap:10px}
@@ -1248,8 +1250,9 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
           Kontakt oss for bestilling
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
+        <a class="btn btn--ghost" href="#/priser">Se priser</a>
       </div>
-      <p class="hero__note"><a class="tlink" href="#/priser">Se priser</a> <span aria-hidden="true">·</span> <span id="heroNote">Opplæring med automatgir</span></p>
+      <p class="hero__note"><span id="heroNote">Opplæring med automatgir</span></p>
     </div>
     <div class="hero__media">
       <div class="hero__frame">
@@ -1318,7 +1321,7 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
         <h2 id="launchH">Ny avdeling i Grimstad</h2>
         <p id="launchText">Elektrisk Trafikkskole etablerer seg i Grimstad med helelektrisk kjøreopplæring, personlig oppfølging og gunstige introduksjonspriser.</p>
       </div>
-      <div class="sp" id="launchList" role="list"></div>
+      <div class="sp" id="launchList"></div>
     </div>
   </div>
 </section>
@@ -2035,15 +2038,15 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
         <p style="margin-top:12px">Valgt avdeling: <strong id="ftrLoc" style="color:#fff">Grimstad</strong></p>
       </div>
       <div>
-        <h4>Grimstad</h4>
+        <h2>Grimstad</h2>
         <ul id="ftrGrimstad"></ul>
       </div>
       <div>
-        <h4>Bergen</h4>
+        <h2>Bergen</h2>
         <ul id="ftrBergen"></ul>
       </div>
       <div>
-        <h4>Snarveier</h4>
+        <h2>Snarveier</h2>
         <ul>
           <li><a href="#/kontakt">Kontakt oss</a></li>
           <li><a href="#/priser">Priser</a></li>
@@ -3196,6 +3199,16 @@ function openLegal(key, opener){
 /* ==================================================
    6. INNHOLD SOM BYTTES MED AVDELING
    ================================================== */
+/* Setter overskriftstekst og pakker stedsnavnene inn så de ikke orddeles. */
+function setHeadingText(el, text){
+  if (!el) return;
+  let html = esc(text || "");
+  Object.keys(SITE_CONFIG.locations).forEach(k => {
+    const name = esc(SITE_CONFIG.locations[k].label || "");
+    if (name) html = html.split(name).join('<span class="nohy">' + name + "</span>");
+  });
+  el.innerHTML = html;
+}
 function applyLocation(loc, opts){
   opts = opts || {};
   if (!SITE_CONFIG.locations[loc]) return;
@@ -3213,7 +3226,7 @@ function applyLocation(loc, opts){
   const badge = isG ? val(lc.badge) : val(L.badge);
   setHidden($("#heroBadge"), !badge);
   if (badge) $("#heroBadgeTxt").textContent = badge;
-  $("#heroTitle").textContent = isG ? lc.heroTitle : L.hero.title;
+  setHeadingText($("#heroTitle"), isG ? lc.heroTitle : L.hero.title);
   $("#heroClaim").textContent = L.hero.claim;
   $("#heroLead").textContent = L.hero.lead;
   $("#heroNote").textContent = isG ? lc.heroNote : "Etablert avdeling i Bergen";
@@ -3224,7 +3237,7 @@ function applyLocation(loc, opts){
   setHidden($("#nyavdeling"), !isG);
   if (isG){
     $("#launchEyebrow").textContent = L.label;
-    $("#launchH").textContent = "Ny avdeling i " + L.label;
+    setHeadingText($("#launchH"), "Ny avdeling i " + L.label);
     $("#launchText").textContent = lc.launchText;
     renderSellingPoints(loc);
   } else {
@@ -3347,12 +3360,21 @@ function reducedMotion(){
 
 /* Ett sted skriver metadata, og bare når både avdeling og rute er kjent.
    Dermed kan et avdelingsbytte aldri overskrive tittelen på en underside. */
+/* Tittel og beskrivelse slik de står i <head> (det Google ser før avdeling er valgt). */
+const STATIC_META = {
+  title: document.title,
+  desc: (document.querySelector('meta[name="description"]') || {}).content || ""
+};
 function applyRouteMeta(){
   const r = ROUTES[CURRENT_PATH || currentPath().path];
   if (!r) return;
-  const bKey = SITE_CONFIG.locations[STATE.location] ? STATE.location : "grimstad";
-  const title = r.title(bKey);
-  const desc = r.desc(bKey) || "";
+  const chosen = !!SITE_CONFIG.locations[STATE.location];
+  const bKey = chosen ? STATE.location : "grimstad";
+  /* Forsiden uten valgt avdeling (førstegangsbesøk og Google) beholder den
+     nøytrale tittelen fra <head>, så begge avdelinger dekkes i søk. */
+  const neutral = !chosen && r.view === "home";
+  const title = neutral ? STATIC_META.title : r.title(bKey);
+  const desc = neutral ? STATIC_META.desc : (r.desc(bKey) || "");
   document.title = title;
   setMeta("name", "description", desc);
   setMeta("property", "og:title", title);
@@ -4682,18 +4704,58 @@ function observeReveal(){
     REVEAL_IO.observe(el);
   });
 }
+/* Chat-boblen (Botpress, lastes av kundens Google Tag Manager etter samtykke)
+   ligger som standard 24px fra bunnen og dekket «Priser» i mobilbaren.
+   Den bor i en åpen shadow-DOM, så vanlig CSS når den ikke: vi legger inn en
+   liten stil der den dukker opp, og løfter den over mobilbaren (≤768px). */
+(function liftChatBubble(){
+  if (!("MutationObserver" in window)) return;
+  const css =
+    "@media(max-width:768px){" +
+      ".bpFabWrapper{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;right:14px!important}" +
+      ".bpFABMessagePreview{bottom:calc(160px + env(safe-area-inset-bottom,0px))!important}" +
+    "}";
+  function patch(){
+    const host = document.getElementById("fab-root");
+    const root = host && host.shadowRoot;
+    if (!root || root.getElementById("ets-fab-lift")) return !!root;
+    const st = document.createElement("style");
+    st.id = "ets-fab-lift";
+    st.textContent = css;
+    root.appendChild(st);
+    return true;
+  }
+  if (patch()) return;
+  /* Verten kan komme før shadow-roten: prøv da igjen en kort stund. */
+  let tries = 0;
+  const retry = () => { if (!patch() && ++tries < 40) setTimeout(retry, 250); };
+  const mo = new MutationObserver(() => {
+    if (!document.getElementById("fab-root")) return;
+    mo.disconnect();
+    retry();
+  });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+})();
+
 function initNav(){
   const burger = $("#burger"), mnav = $("#mnav");
-  burger.addEventListener("click", () => {
-    const open = burger.getAttribute("aria-expanded") === "true";
-    burger.setAttribute("aria-expanded", open ? "false" : "true");
-    burger.setAttribute("aria-label", open ? "Åpne meny" : "Lukk meny");
-    mnav.classList.toggle("is-open", !open);
+  /* Ett sted som åpner/lukker mobilmenyen, så knappens tilstand og etikett
+     alltid stemmer med menyen (lenkeklikk, Escape og klikk utenfor). */
+  function setMenu(open, refocus){
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Lukk meny" : "Åpne meny");
+    mnav.classList.toggle("is-open", open);
+    if (!open && refocus) burger.focus();
+  }
+  const menuOpen = () => burger.getAttribute("aria-expanded") === "true";
+  burger.addEventListener("click", () => setMenu(!menuOpen()));
+  $$("#mnav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menuOpen()) setMenu(false, true);
   });
-  $$("#mnav a").forEach(a => a.addEventListener("click", () => {
-    mnav.classList.remove("is-open");
-    burger.setAttribute("aria-expanded", "false");
-  }));
+  document.addEventListener("click", e => {
+    if (menuOpen() && !mnav.contains(e.target) && !burger.contains(e.target)) setMenu(false);
+  });
   const hdr = $("#hdr");
   window.addEventListener("scroll", () => hdr.classList.toggle("is-stuck", window.scrollY > 8), { passive: true });
 
@@ -4893,6 +4955,7 @@ function initConsentUi(){
     applyLocation("grimstad", { silent: true });   /* innholdet er klart i bakgrunnen */
     STATE.location = "";
     store.del(LOC_KEY, true);
+    updateUrl(u => u.searchParams.delete("location"));   /* ikke valgt ennå */
     $("#locSwitchLabel").textContent = "Velg";
     setHidden($("#locOvlClose"), true);
     openModal("#locOvl");
