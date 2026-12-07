@@ -700,6 +700,27 @@ button.sp__i:hover,a.sp__i:hover,button.sp__i:focus-visible,a.sp__i:focus-visibl
 .tabsec__load{position:absolute;inset:0;display:grid;place-items:center;color:var(--text-soft);font-size:.94rem;background:var(--grey)}
 .tabsec__foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 22px;border-top:1px solid var(--line)}
 .tabsec__note{font-size:.9rem;color:var(--text-soft);margin:0}
+.tabsec__note a{color:var(--turq-ink);font-weight:700}
+#tabsBook{margin-bottom:26px}
+.tabsec__t svg{color:var(--turq-ink);flex:none}
+.tabsec__t h3{font-size:1.12rem;margin:0;letter-spacing:-.015em}
+.tabsteps{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 18px;padding:0;list-style:none;counter-reset:ts;font-size:.93rem;color:var(--text-soft)}
+.tabsteps li{display:flex;align-items:center;gap:8px;counter-increment:ts}
+.tabsteps li::before{content:counter(ts);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ice);color:var(--turq-ink);font-weight:760;font-size:.78rem}
+.tabsec__wait{display:grid;place-items:center;min-height:320px;margin:0;color:var(--text-soft);background:var(--grey);border-radius:var(--r-l)}
+.tabsec__mount{min-width:0}
+.tabsec__mount .TABS{font-family:inherit}
+.ets-tabs-empty{margin:12px 0 0;padding:14px 16px;border-radius:12px;background:#fff;color:var(--navy);font-size:.93rem;line-height:1.5}
+.ets-tabs-empty a{color:var(--turq-ink);font-weight:700}
+/* Kontaktvalget med fire valg: kompakte rader på mobil, så alt ses uten lang rulling. */
+@media(max-width:640px){
+  #kontaktPicks{gap:10px;margin-top:18px}
+  #kontaktPicks .pick{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;align-items:center;padding:14px 16px}
+  #kontaktPicks .pick__ic{width:40px;height:40px;margin:0;grid-row:span 2}
+  #kontaktPicks .pick__name{font-size:1.06rem;margin:0}
+  #kontaktPicks .pick__desc{margin:2px 0 0;font-size:.86rem}
+  #kontaktPicks .btn{grid-column:1 / -1;margin-top:12px}
+}
 
 /* Forhåndsvisning av kalenderen – tydelig merket som ikke aktiv */
 .cal{display:grid;grid-template-columns:1.35fr .95fr;gap:22px}
@@ -828,6 +849,8 @@ fieldset{border:0;padding:0;margin:0 0 16px}
 .ftr .brand__mark{background:rgba(255,255,255,.1)}
 .ftr__bot{margin-top:38px;padding-top:22px;border-top:1px solid rgba(255,255,255,.13);display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between;font-size:.87rem}
 .ftr__legal{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.ftr__gov{order:3;flex-basis:100%;margin:0;font-size:.82rem;color:#9FB6C4;line-height:1.55}
+.ftr__gov a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .linkbtn{background:none;border:0;padding:0;font:inherit;font-size:inherit;color:#B9D0DD;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .linkbtn:hover{color:#fff}
 
@@ -1359,7 +1382,7 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
         <h2 id="trialH">Usikker på hvor mange kjøretimer du trenger?</h2>
         <p>Bestill en gratis og uforpliktende prøvetime. Du blir kjent med oss, vi vurderer nivået ditt og anbefaler hvor mange kjøretimer du sannsynligvis trenger – og hvilken pakke som passer best for deg.</p>
         <div class="trial__cta">
-          <a class="btn btn--primary" href="#/kontakt">Kontakt oss for bestilling</a>
+          <a class="btn btn--primary" href="#/kontakt/provetime" data-trial-cta="forside">Bestill gratis prøvetime</a>
           <a class="btn btn--onnavy" href="#/priser">Se pakkeprisene</a>
         </div>
         <p class="trial__fine">Du forplikter deg ikke til å kjøpe en pakke.</p>
@@ -1560,7 +1583,7 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
         <h3 id="trialPriceH">Start med en gratis prøvetime</h3>
         <p>Du blir kjent med oss, og vi får et bedre bilde av nivået ditt. Etter timen anbefaler vi hvor mange kjøretimer du sannsynligvis trenger, og hvilken pakke som passer best for deg.</p>
         <div class="trial__cta">
-          <a class="btn btn--primary" href="#/kontakt">Kontakt oss for bestilling</a>
+          <a class="btn btn--primary" href="#/kontakt/provetime" data-trial-cta="priser">Bestill gratis prøvetime</a>
         </div>
         <p class="trial__fine">Du forplikter deg ikke til å kjøpe en pakke.</p>
       </div>
@@ -1833,6 +1856,24 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
   <div class="wrap">
     <h2 id="bestillH" class="sr">Bestill time i <span id="bookLocName">Grimstad</span></h2>
     <span id="bestill"></span>
+
+    <!-- TABS: gratis prøvetime bestilles direkte i bookingsystemet.
+         Seksjonen vises bare når TABS er slått på for avdelingen (SITE_CONFIG)
+         og siden ligger på skolens eget domene – TABS svarer ikke andre adresser.
+         Kalenderen lastes først når seksjonen nærmer seg skjermen. -->
+    <div class="tabsec" id="tabsBook" hidden>
+      <div class="tabsec__bar">
+        <div class="tabsec__t"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="m9 15 2 2 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 id="tabsBookH">Bestill gratis prøvetime i <span data-tabs-loc>Grimstad</span></h3></div>
+        <span class="tabsec__state" id="tabsState">Henter tider</span>
+      </div>
+      <div class="tabsec__body">
+        <ol class="tabsteps"><li>Velg en dag</li><li>Velg trafikklærer og klokkeslett</li><li>Bekreft bestillingen</li></ol>
+        <div class="tabsec__mount" id="tabsMount"><p class="tabsec__wait">Henter ledige tider …</p></div>
+      </div>
+      <div class="tabsec__foot">
+        <p class="tabsec__note">Passer ingen av tidene? <a href="#leadForm" data-tabs-form>Send oss en forespørsel</a> eller ring <a href="tel:+4755198900" data-tabs-phone>55 19 89 00</a>, så finner vi en tid sammen.</p>
+      </div>
+    </div>
 
 
     <div class="card form rv">
@@ -2139,6 +2180,7 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
     </div>
     <div class="ftr__bot">
       <p style="margin:0" id="ftrCopy">© <span id="yr">2026</span> Elektrisk Trafikkskole</p>
+      <p class="ftr__gov">Elektrisk Trafikkskole er en privat trafikkskole og tilbyr kjøreopplæring. Teoriprøve, førerprøve og førerkort bestilles og utstedes av <a href="https://www.vegvesen.no/forerkort/" target="_blank" rel="noopener">Statens vegvesen</a>.</p>
       <!-- Fylles av JS: ekstern lenke hvis den er konfigurert, ellers modal på siden. -->
       <div class="ftr__legal" id="ftrLegal"></div>
     </div>
@@ -2195,7 +2237,13 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
     <p class="eyebrow"><span class="charge" aria-hidden="true"><i></i><i></i><i></i></span> <span id="kontaktOvlLoc">Grimstad</span></p>
     <h2 id="kontaktOvlH">Hvordan vil du kontakte oss?</h2>
     <p id="kontaktOvlP">Velg det som passer deg best – vi hjelper deg i gang uansett hvilken du velger.</p>
-    <div class="picks picks--3">
+    <div class="picks picks--3" id="kontaktPicks">
+      <button class="pick" type="button" data-kontakt="provetime" id="kontaktOvlTrial" hidden>
+        <span class="pick__ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="m9 15 2 2 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="pick__name">Bestill prøvetime</span>
+        <span class="pick__desc">Velg en ledig tid selv – gratis og uforpliktende.</span>
+        <span class="btn btn--primary btn--wide btn--sm">Se ledige tider</span>
+      </button>
       <a class="pick" id="kontaktOvlCall" href="tel:+4755198900" data-kontakt="ring">
         <span class="pick__ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h3l2 5-2.4 1.6a12 12 0 0 0 5.8 5.8L16 13l5 2v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span>
         <span class="pick__name">Ring oss</span>
@@ -2320,7 +2368,7 @@ const HERO_CAR_IMAGE = "data:image/webp;base64,UklGRt6iAQBXRUJQVlA4INKiAQCwHgedA
    Alt kunden normalt trenger å endre ligger i SITE_CONFIG under.
 
    SJEKKLISTE FØR PUBLISERING – må bekreftes av Elektrisk Trafikkskole:
-     1.  locations.grimstad.tabsExternalUrl  – bestillingslenke for Grimstad
+     1.  locations.*.tabsTeachers            – hvilke TABS-lærere som hører til hvilken avdeling
      2.  locations.grimstad.address / meetingPoint / phone / email / hours
      3.  locations.grimstad.serviceArea      – hvilke områder dere faktisk dekker
      4.  grimstadLaunchStatus                – "coming_soon" | "opening" | "open"
@@ -2499,20 +2547,15 @@ const SITE_CONFIG = {
       freeTrialEnabled: true,
       klarnaEnabled: true,
       intensiveTrainingEnabled: true,
-      tabsEmbedUrl: "",      // Innbygging av TABS-kalender. Krever at TABS tillater iframe.
-      tabsExternalUrl: "",   // Vanlig bestillingslenke for Grimstad.
-      /* TABS har foreløpig ÉN kontor-ID for hele Elektrisk Trafikkskole: 1045.
-         Den dekker begge avdelinger, så kalenderen her viser skolens samlede
-         ledige timer – ikke bare Grimstad.
-
-         VIKTIG Å SJEKKE FØR PUBLISERING: åpne bestillingsseksjonen med Grimstad
-         valgt og se om timene som listes faktisk er relevante for Grimstad.
-         Er de det ikke (f.eks. kun Bergen-lærere), sett tabsOfficeId tilbake til
-         null her – da faller Grimstad automatisk tilbake til forespørsels-
-         skjemaet, uten andre endringer. Skal avdelingene skilles for godt, må
-         TABS opprette et eget kontor for Grimstad; da byttes 1045 ut med den
-         nye ID-en på denne linjen. */
+      tabsEmbedUrl: "",      // Ikke i bruk – kalenderen lastes direkte fra TABS (se SITE_CONFIG.tabs).
+      tabsExternalUrl: "",   // Ikke i bruk.
+      /* TABS-kalenderen (gratis prøvetime) for Grimstad. Se forklaringen ved
+         SITE_CONFIG.tabs lenger ned. Sett tabsOfficeId til null for å skjule
+         kalenderen i Grimstad – da brukes forespørselsskjemaet i stedet. */
       tabsOfficeId: 1045,
+      tabsProductId: 58557,                 // «Gratis kjøretime» i TABS
+      tabsCategoryId: 17,                   // «Personbil automat» i TABS
+      tabsTeachers: { only: [14516] },      // Tormod Haglund
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Laugevoldveien%2016%2C%204878%20Grimstad%2C%20Agder%2C%20NO",
       hero: {
         /* Kundens egen markedspåstand, ordrett fra Terje. */
@@ -2548,6 +2591,10 @@ const SITE_CONFIG = {
          Elevenes innlogging i TABS ligger nå på tabs.no/start ("Min side"). */
       tabsExternalUrl: "https://tabs.no/start",
       tabsOfficeId: 1045,    // Bekreftet fra dagens nettsted (window.TABS.api.officeId)
+      tabsProductId: 58557,  // «Gratis kjøretime» i TABS
+      tabsCategoryId: 17,    // «Personbil automat» i TABS
+      /* Alle lærere i TABS unntatt Grimstad-lærerne vises i Bergen. */
+      tabsTeachers: { exclude: [14516] },
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Hesthaugvegen%2018%2C%205119%20Ulset%2C%20Vestlandet%2C%20NO",
       hero: {
         title: "Helelektrisk kjøreopplæring i Bergen",
@@ -2880,6 +2927,37 @@ const SITE_CONFIG = {
        automatisk hvis giftCard.enabled er false. */
     { id: "gavekort", q: "Selger dere gavekort?", a: "" }
   ],
+
+  /* ---------- TABS: BESTILL GRATIS PRØVETIME PÅ NETT ----------
+     Kalenderen på kontaktsiden hentes direkte fra TABS, skolens bookingsystem.
+     Eleven velger dag, lærer og klokkeslett og bekrefter i TABS – timen havner
+     rett i TABS uten at noen må legge den inn for hånd.
+
+     Slik henger det sammen:
+       - Kontor (office) 1045 = Elektrisktrafikkskole AS i TABS. Begge
+         avdelinger ligger i dag på samme kontor.
+       - Produkt 58557 = «Gratis kjøretime» i kategori 17 («Personbil
+         automat»), det eneste produktet som er åpnet for bestilling på nett
+         i TABS. Begge tallene må stå, ellers velges ikke prøvetimen på forhånd. Åpner skolen flere produkter for nett
+         i TABS, kan de velges i kalenderen uten endringer her.
+       - Fordi begge avdelinger deler kontor, skiller nettsiden dem på lærer:
+         locations.grimstad.tabsTeachers viser bare Grimstad-lærerne, og
+         Bergen viser alle andre. Lærer-ID-ene står i TABS (Tormod = 14516).
+         Får Grimstad en ny lærer i TABS, legges ID-en inn i begge linjene.
+         Ryddigere på sikt: be TABS om et eget produkt eller kontor for
+         Grimstad, og bytt tabsProductId / tabsOfficeId for Grimstad.
+       - TABS godtar bare forespørsler fra skolens eget domene. På andre
+         adresser (forhåndsvisning, lokal fil) skjules kalenderen automatisk,
+         og knappene går til forespørselsskjemaet i stedet.
+       - Svarer ikke TABS innen timeoutMs, skjules kalenderen på samme måte.
+     Sett enabled til false for å slå av kalenderen helt. */
+  tabs: {
+    enabled: true,
+    scriptUrl: "https://api.tabs.no/js/api.js?v2.0.0",
+    primaryColor: "#087C87",
+    hosts: ["elektrisktrafikkskole.no", "www.elektrisktrafikkskole.no"],
+    timeoutMs: 15000
+  },
 
   /* ---------- INTEGRASJONER ----------
      Ingenting lastes uten samtykke. La feltene stå tomme til de er klare. */
@@ -3367,6 +3445,7 @@ function applyLocation(loc, opts){
   });
 
   $$("[data-pick]").forEach(b => b.setAttribute("aria-current", b.getAttribute("data-pick") === loc ? "true" : "false"));
+  renderTabs(loc);
 
   if (!opts.silent){
     track(isG ? "grimstad_landing_viewed" : "bergen_landing_viewed", { entry: opts.entry || "session" });
@@ -3524,10 +3603,12 @@ function renderRoute(){
   }
 
   /* Kontaktsiden åpner med kontaktvalget. */
-  if (r.path === "/kontakt" && (changed || first)) setTimeout(maybeKontaktSplash, 240);
+  if (r.path === "/kontakt" && (changed || first) && r.sub !== "provetime") setTimeout(maybeKontaktSplash, 240);
 
   /* underruter ruller til riktig del av siden */
-  if (r.sub){
+  if (r.path === "/kontakt" && r.sub === "provetime"){
+    setTimeout(() => openTrialBooking("adresse"), 40);
+  } else if (r.sub){
     const map = { pakker: "#pkgGrid", enkeltpriser: "#singleCard", bestilling: "#leadForm" };
     const sel = map[r.sub];
     if (sel){ setTimeout(() => { const t = document.querySelector(sel); if (t) t.scrollIntoView({ behavior: "auto", block: "start" }); }, 40); }
@@ -3638,6 +3719,7 @@ function chooseIntent(value){
     const has = Array.prototype.some.call(on.options, o => o.value === value && !o.hidden);
     on.value = has ? value : "usikker";
   }
+  if (value === "gratis_proevetime" && tabsActive()){ navTo("/kontakt/provetime"); return; }
   goTo("#kontakt");
   const first = $("#f-navn");
   if (first) setTimeout(() => first.focus({ preventScroll: true }), 420);
@@ -3685,6 +3767,7 @@ function initKontaktSplash(){
     if (kind === "ring")  track("phone_clicked", { placement: "kontaktvalg" });
     if (kind === "epost") track("email_clicked", { placement: "kontaktvalg" });
     closeModal("#kontaktOvl");
+    if (kind === "provetime"){ setTimeout(() => openTrialBooking("kontaktvalg"), 90); return; }
     if (kind === "skjema"){
       /* tel:/mailto: følger sin egen lenke; skjemaet ruller vi til selv. */
       setTimeout(() => {
@@ -3710,7 +3793,7 @@ function openFaqById(id){
    Hashen holdes lik ruten – seksjons-id-er skal aldri overskrive den. */
 const SECTION_ROUTE = { "#kontakt": "/kontakt", "#priser": "/priser", "#faq": "/faq",
                         "#pkgGrid": "/priser", "#timeplan": "/kontakt", "#bestill": "/kontakt",
-                        "#leadForm": "/kontakt", "#faqList": "/faq" };
+                        "#leadForm": "/kontakt", "#faqList": "/faq", "#tabsBook": "/kontakt" };
 function goTo(sel){
   const owner = SECTION_ROUTE[sel] || currentPath().path;
   const doScroll = () => {
@@ -4185,6 +4268,225 @@ function renderJsonLd(){
   if (val(C.phone)) data.telephone = val(C.phone);
   if (val(C.email)) data.email = val(C.email);
   $("#ld-json").textContent = JSON.stringify(data, null, 2);
+}
+
+/* ==================================================
+   7a. TABS-KALENDER – GRATIS PRØVETIME PÅ NETT
+   ==================================================
+   Se SITE_CONFIG.tabs for hvordan dette er satt opp. */
+const TABSCAL = { state: "idle", io: null, mo: null, timer: 0, product: null, office: null, done: false };
+function tabsCfg(){ return SITE_CONFIG.tabs || {}; }
+function tabsLoc(loc){ return SITE_CONFIG.locations[loc || STATE.location || "grimstad"] || {}; }
+function tabsHostOk(){
+  return (tabsCfg().hosts || []).indexOf(window.location.hostname) > -1;
+}
+/* Kalenderen kan brukes for avdelingen (og har ikke feilet). */
+function tabsActive(loc){
+  const L = tabsLoc(loc);
+  return !!(tabsCfg().enabled && typeof L.tabsOfficeId === "number" && tabsHostOk() && TABSCAL.state !== "failed");
+}
+function tabsTeacherOk(id){
+  const t = tabsLoc().tabsTeachers || {};
+  const only = (t.only || []).map(String), ex = (t.exclude || []).map(String);
+  return only.length ? only.indexOf(String(id)) > -1 : ex.indexOf(String(id)) === -1;
+}
+/* Viser bare lærerne i valgt avdeling. Blir dagen tom, forklarer vi hvorfor. */
+function tabsFilterTeachers(){
+  const label = tabsLoc().label || "";
+  $$("#tabsMount ._teacherList").forEach(list => {
+    let shown = 0;
+    $$("li[data-teacher_id]", list).forEach(li => {
+      const ok = tabsTeacherOk(li.getAttribute("data-teacher_id"));
+      const want = ok ? "" : "none";
+      if (li.style.display !== want) li.style.display = want;
+      if (ok) shown++;
+    });
+    let note = list.nextElementSibling;
+    if (!note || !note.classList.contains("ets-tabs-empty")){
+      if (shown) return;
+      note = document.createElement("p");
+      note.className = "ets-tabs-empty";
+      list.parentNode.insertBefore(note, list.nextSibling);
+    }
+    note.hidden = shown > 0;
+    const txt = "Ingen ledige prøvetimer i " + label + " denne dagen. Velg en annen dag i kalenderen – eller ";
+    if (note.getAttribute("data-loc") !== label){
+      note.setAttribute("data-loc", label);
+      note.innerHTML = esc(txt) + '<a href="#leadForm" data-tabs-form>send oss en forespørsel</a>, så finner vi en tid.';
+    }
+  });
+}
+function tabsSetState(text){ const s = $("#tabsState"); if (s) s.textContent = text; }
+function tabsFail(reason){
+  if (TABSCAL.state === "failed" || TABSCAL.state === "ready") return;
+  TABSCAL.state = "failed";
+  clearTimeout(TABSCAL.timer);
+  if (TABSCAL.mo) TABSCAL.mo.disconnect();
+  setHidden($("#tabsBook"), true);
+  syncTrialChoices();
+  const on = $("#f-onske");
+  if (on && currentPath().sub === "provetime") on.value = "gratis_proevetime";
+  track("tabs_calendar_failed", { reason: reason });
+  if (window.console) console.warn("TABS-kalenderen kunne ikke lastes (" + reason + "). Skjemaet brukes i stedet.");
+}
+function tabsCheckReady(){
+  tabsFilterTeachers();
+  /* På mobil ligger tidene under kalenderen. Når eleven velger en dag,
+     ruller vi ned til tidene, så valget ikke ser ut til å mangle svar. */
+  const dh = $("#tabsMount #slot-result h3");
+  const day = dh ? dh.textContent.trim() : "";
+  if (day && day !== TABSCAL.day){
+    TABSCAL.day = day;
+    const sr = $("#tabsMount #slot-result");
+    if (TABSCAL.state === "ready" && sr && window.innerWidth < 992 && sr.scrollIntoView)
+      sr.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+  }
+  /* FullCalendar setter klassen «fc» på selve #calendar når den er tegnet. */
+  if (TABSCAL.state === "loading" && $("#tabsMount #calendar.fc, #tabsMount #calendar .fc")){
+    TABSCAL.state = "ready";
+    clearTimeout(TABSCAL.timer);
+    const w = $("#tabsMount .tabsec__wait"); if (w) w.remove();
+    tabsSetState("Ledige tider");
+    track("tabs_calendar_loaded", { branch: STATE.location });
+  }
+}
+function tabsMountEl(){
+  let el = $("#api-calendar");
+  if (!el){
+    el = document.createElement("div");
+    el.id = "api-calendar";
+    $("#tabsMount").appendChild(el);
+  }
+  const L = tabsLoc(), c = tabsCfg();
+  el.setAttribute("data-office-id", String(L.tabsOfficeId));
+  /* Produkt OG kategori må begge sendes for at TABS skal forhåndsvelge
+     prøvetimen. Uten dem må eleven selv velge klasse og produkt først. */
+  if (L.tabsProductId) el.setAttribute("data-product-id", String(L.tabsProductId));
+  else el.removeAttribute("data-product-id");
+  if (L.tabsCategoryId) el.setAttribute("data-web-category-id", String(L.tabsCategoryId));
+  else el.removeAttribute("data-web-category-id");
+  /* TABS setter attributtene rett inn i adressen – # må derfor kodes. */
+  if (c.primaryColor) el.setAttribute("data-primary-color", encodeURIComponent(c.primaryColor));
+  TABSCAL.office = L.tabsOfficeId;
+  TABSCAL.product = L.tabsProductId || null;
+  TABSCAL.category = L.tabsCategoryId || null;
+  window.officeId = L.tabsOfficeId;
+  return el;
+}
+function loadTabs(){
+  if (TABSCAL.state !== "idle" || !tabsActive()) return;
+  TABSCAL.state = "loading";
+  tabsMountEl();
+  /* Kort utsettelse samler mange endringer fra TABS til én gjennomgang. */
+  TABSCAL.mo = new MutationObserver(() => {
+    if (TABSCAL.tick) return;
+    TABSCAL.tick = setTimeout(() => { TABSCAL.tick = 0; tabsCheckReady(); }, 30);
+  });
+  TABSCAL.mo.observe($("#tabsMount"), { childList: true, subtree: true });
+  const s = document.createElement("script");
+  s.src = tabsCfg().scriptUrl;
+  s.async = true;
+  s.onerror = () => tabsFail("script");
+  document.head.appendChild(s);
+  TABSCAL.timer = setTimeout(() => tabsFail("timeout"), tabsCfg().timeoutMs || 15000);
+}
+/* Kalles hver gang avdelingen settes. */
+function renderTabs(loc){
+  const box = $("#tabsBook");
+  if (!box) return;
+  const on = tabsActive(loc);
+  setHidden(box, !on);
+  syncTrialChoices();
+  if (!on) return;
+  const L = tabsLoc(loc);
+  $$("[data-tabs-loc]").forEach(el => { el.textContent = L.label; });
+  const ph = $("[data-tabs-phone]");
+  if (ph){ const n = phoneFor(loc || STATE.location || "grimstad"); if (n){ ph.textContent = n; ph.href = telHref(n); } }
+  if (TABSCAL.state === "ready" || TABSCAL.state === "loading"){
+    const changed = TABSCAL.office !== L.tabsOfficeId || TABSCAL.product !== (L.tabsProductId || null) || TABSCAL.category !== (L.tabsCategoryId || null);
+    if (changed && window.TABS && TABS.api && TABS.api.loadApiElements){
+      tabsMountEl();
+      try { TABS.api.loadApiElements(); } catch (e) {}
+    }
+    tabsFilterTeachers();
+    return;
+  }
+  /* Last kalenderen først når den nærmer seg skjermen. */
+  if (!TABSCAL.io && "IntersectionObserver" in window){
+    TABSCAL.io = new IntersectionObserver(es => {
+      if (es.some(x => x.isIntersecting)){ TABSCAL.io.disconnect(); loadTabs(); }
+    }, { rootMargin: "600px 0px" });
+    TABSCAL.io.observe(box);
+  } else if (!TABSCAL.io){
+    loadTabs();
+  }
+}
+/* Knappene for prøvetime: kalenderen når den finnes, ellers skjemaet. */
+function syncTrialChoices(){
+  const on = tabsActive();
+  const pick = $("#kontaktOvlTrial");
+  if (pick) setHidden(pick, !on);
+  const picks = $("#kontaktPicks");
+  if (picks) picks.classList.toggle("picks--3", !on);
+}
+function openTrialBooking(from){
+  skipKontaktSplash();
+  const cal = tabsActive();
+  if (cal) loadTabs();
+  else {
+    const on = $("#f-onske");
+    if (on && Array.prototype.some.call(on.options, o => o.value === "gratis_proevetime" && !o.hidden)) on.value = "gratis_proevetime";
+  }
+  setTimeout(() => {
+    const t = $(cal ? "#tabsBook" : "#leadForm");
+    if (t && t.scrollIntoView) t.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+    if (!cal){ const n = $("#f-navn"); if (n) n.focus({ preventScroll: true }); }
+  }, 80);
+  track("trial_booking_opened", { from: from || "", channel: cal ? "tabs" : "skjema", branch: STATE.location });
+}
+function initTabs(){
+  /* Tilbake fra Vipps-innlogging eller betaling i TABS: åpne kalenderen igjen,
+     slik at TABS kan fortsette bestillingen der eleven slapp. */
+  if (/[?&](tabs_jwt|paymentId)=/.test(window.location.search) && tabsCfg().enabled && tabsHostOk()){
+    skipKontaktSplash();
+    try { history.replaceState(null, "", window.location.pathname + window.location.search + "#/kontakt/provetime"); } catch (e) {}
+  }
+  $$("[data-trial-cta]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    track("free_trial_selected", { placement: a.getAttribute("data-trial-cta"), intent: "gratis_proevetime" });
+    navTo("/kontakt/provetime");
+  }));
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("[data-tabs-form]");
+    if (!a) return;
+    e.preventDefault();
+    const on = $("#f-onske"); if (on && on.value !== "gratis_proevetime") on.value = "gratis_proevetime";
+    goTo("#leadForm");
+    const n = $("#f-navn"); if (n) setTimeout(() => n.focus({ preventScroll: true }), 420);
+    track("tabs_fallback_form_clicked", { branch: STATE.location });
+  });
+  /* Målinger fra TABS. En fullført bestilling sendes som tabs_booking_completed
+     – den egner seg som konvertering i Google Ads (via GTM). */
+  const completed = () => {
+    if (TABSCAL.done) return;
+    TABSCAL.done = true;
+    track("tabs_booking_completed", { branch: STATE.location, product: "gratis_proevetime" });
+  };
+  window.addEventListener("tabs:api", e => {
+    const a = e.analytics || {};
+    track("tabs_interaction", { tabs_endpoint: a.endpoint || "", tabs_action: a.action || "", tabs_label: a.label == null ? "" : String(a.label) });
+    if (a.endpoint === "lesson" && a.action === "open"){
+      TABSCAL.done = false;
+      track("tabs_time_selected", { branch: STATE.location });
+    }
+  });
+  window.addEventListener("tabs:api:purchase", completed);
+  /* Reserve: TABS viser kvitteringssteget (data-booking-step="complete"). */
+  new MutationObserver(() => {
+    if (TABSCAL.done) return;
+    const c = document.querySelector('.tabs-modal [data-booking-step="complete"]');
+    if (c && !c.classList.contains("hide") && c.textContent.trim()) completed();
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
 }
 
 /* ==================================================
@@ -5040,6 +5342,7 @@ function initConsentUi(){
   initForm();
   initKontaktSplash();
   initGiftForm();
+  initTabs();
 
   /* Lærerfilter – vanlige knapper, dermed tastaturvennlig av seg selv */
   $$("#teamFilter [data-teamfilter]").forEach(b =>
