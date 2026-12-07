@@ -1207,17 +1207,14 @@ input,select,textarea{font-size:17px}
 }
 /* --- Omtaler -------------------------------------------------- */
 .rvw__head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-bottom:clamp(26px,3.5vw,42px)}
-.rvw__score{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:var(--r-l);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-s);text-decoration:none;color:var(--navy)}
-.rvw__score:hover,.rvw__score:focus-visible{border-color:var(--turq)}
-.rvw__num{font-size:2.3rem;font-weight:780;letter-spacing:-.03em;line-height:1}
-.rvw__meta{display:flex;flex-direction:column;gap:4px;font-size:.84rem;color:var(--text-soft);max-width:22ch;line-height:1.35}
 .rvw__stars{display:flex;gap:2px;color:#F2A900}
 .rvw__c{margin:0;padding:24px;display:flex;flex-direction:column;gap:14px;height:100%}
 .rvw__q{margin:0;flex:1}
 .rvw__q p{margin:0;color:var(--navy);line-height:1.55}
 .rvw__by{display:flex;flex-direction:column;gap:2px;font-size:.88rem;padding-top:12px;border-top:1px solid var(--line)}
 .rvw__by span{color:var(--text-soft);font-size:.8rem}
-@media(max-width:640px){.rvw__score{width:100%}.rvw__grid > :nth-child(n+4){display:none}}
+.rvw__src{margin:18px 0 0;font-size:.8rem;color:var(--text-soft)}
+@media(max-width:640px){.rvw__grid > :nth-child(n+4){display:none}}
 .replyline{display:flex;align-items:center;gap:8px;margin:4px 0 12px;font-size:.9rem;font-weight:600;color:var(--turq-ink)}
 .replyline svg{flex:none}
 .hero__note{flex-wrap:wrap;row-gap:2px}
@@ -1298,7 +1295,7 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
         </a>
         <a class="btn btn--ghost" href="#/priser">Se priser</a>
       </div>
-      <p class="hero__note"><button type="button" class="hero__rating" data-scrollto="#rvwH"><span class="hero__stars"><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><b>4,9</b> på Google – se hva elevene sier</button> <span aria-hidden="true">·</span> <span id="heroNote">Opplæring med automatgir</span></p>
+      <p class="hero__note"><button type="button" class="hero__rating" data-scrollto="#rvwH"><span class="hero__stars"><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="13" height="13" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>Se hva elevene sier</button> <span aria-hidden="true">·</span> <span id="heroNote">Opplæring med automatgir</span></p>
     </div>
     <div class="hero__media">
       <div class="hero__frame">
@@ -1469,56 +1466,53 @@ h1,h2,h3,p,li,dd,dt,td,th,label,.lead{overflow-wrap:break-word}
 </section>
 
 <!-- ============ FORSIDE: OMTALER ============
-     Ekte Google-omtaler av T. Solbakken Trafikkskole (søsterskolen, samme eier),
-     der elevene nevner lærere som også underviser her. Hentet ordrett fra
-     tsolbakken.no/om-oss/kundeomtaler/ i desember 2026 (noen er forkortet, og
-     etternavn er kortet ned til forbokstav). Tallene oppdateres ved behov. -->
+     Ekte Google-omtaler (5 stjerner) hentet ordrett fra søsterskolen
+     T. Solbakken Trafikkskole, tsolbakken.no/om-oss/kundeomtaler/, desember 2026.
+     Valgt ut slik at de ikke nevner lærere eller skolenavn, siden lærerne der
+     ikke er de samme som her. Kilden står i liten skrift under omtalene, så
+     ingen tror at omtalene er gitt til Elektrisk Trafikkskole. Etternavn er
+     kortet ned til forbokstav. Bytt til egne omtaler når skolen har nok. -->
 <section class="section rvw" aria-labelledby="rvwH">
   <div class="wrap">
     <div class="rvw__head rv">
       <div class="head" style="margin-bottom:0">
         <p class="eyebrow"><span class="charge" aria-hidden="true"><i></i><i></i><i></i></span> Omtaler</p>
-        <h2 id="rvwH">Elevene om lærerne våre</h2>
-        <p class="lead">Flere av lærerne våre underviser også hos T. Solbakken Trafikkskole i Åsane – søsterskolen vår siden 1996. Dette skriver elevene deres på Google.</p>
+        <h2 id="rvwH">Dette sier elevene</h2>
       </div>
-      <a class="rvw__score" href="https://tsolbakken.no/om-oss/kundeomtaler/" target="_blank" rel="noopener">
-        <span class="rvw__num">4,9</span>
-        <span class="rvw__meta"><span class="rvw__stars" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
-        <span>605 Google-omtaler av T.&nbsp;Solbakken Trafikkskole</span></span>
-      </a>
     </div>
     <div class="grid-3t rvw__grid">
       <figure class="card rvw__c rv" style="--rv-i:0">
         <div class="rvw__stars" role="img" aria-label="5 av 5 stjerner"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
-        <blockquote class="rvw__q"><p>«Jeg hadde kjøretimer med Terje Solbakken. Veldig fornøyd. Her får du virkelig god opplæring. Jeg fikk bestått på første oppkjøring og det var på grunn av Terje.»</p></blockquote>
-        <figcaption class="rvw__by"><b>Maren M.</b><span>Google · september 2026 · om Terje</span></figcaption>
+        <blockquote class="rvw__q"><p>«Veldig dyktige og snille kjørelærere som fulgte opp med god læring og trygg kjøring helt til bestått oppkjøring!»</p></blockquote>
+        <figcaption class="rvw__by"><b>Ragnhild S.</b><span>Google · juni 2026</span></figcaption>
       </figure>
       <figure class="card rvw__c rv" style="--rv-i:1">
         <div class="rvw__stars" role="img" aria-label="5 av 5 stjerner"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
-        <blockquote class="rvw__q"><p>«Anbefaler å velge Lise dersom du skal ta lappen. Hun er tvers gjennom god, godt humør, rolig, avbalansert og samtidig skikkelig flink til å lære bort sine kunnskaper.»</p></blockquote>
-        <figcaption class="rvw__by"><b>Monica L.</b><span>Google · mars 2026 · om Lise</span></figcaption>
+        <blockquote class="rvw__q"><p>«Veldig fornøyd med både kjørelærer og opplegget. Kjørelæreren var fleksibel og meget flink til å lære kunnskap, men også la meg prøve selv for å bygge forståelse og erfaring. Alt i alt meget fornøyd.»</p></blockquote>
+        <figcaption class="rvw__by"><b>Adrian V. S.</b><span>Google · januar 2026</span></figcaption>
       </figure>
       <figure class="card rvw__c rv" style="--rv-i:2">
         <div class="rvw__stars" role="img" aria-label="5 av 5 stjerner"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
-        <blockquote class="rvw__q"><p>«Jeg er svært fornøyd med «gjengen» ved T. Solbakken kjøreskole: Mottakelse på telefonen, informasjonen, opplegget, og kjøretimene med Rune!»</p></blockquote>
-        <figcaption class="rvw__by"><b>Tore (79)</b><span>Google · februar 2026 · om Rune</span></figcaption>
+        <blockquote class="rvw__q"><p>«Her er det gøy å lære å kjøre bil, og en sitter igjen med en følelse på at en er trygg bak rattet.»</p></blockquote>
+        <figcaption class="rvw__by"><b>Truls H.</b><span>Google · juli 2026</span></figcaption>
       </figure>
       <figure class="card rvw__c rv" style="--rv-i:0">
         <div class="rvw__stars" role="img" aria-label="5 av 5 stjerner"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
-        <blockquote class="rvw__q"><p>«Alltid blide og imøtekommende! En ekstra stor takk til Janicke, som alltid svarer raskt på alle spørsmål en måtte ha! Og til kjørelærer Anette, for super oppfølging og konstruktive tilbakemeldinger, som hjalp meg frem til målet!»</p></blockquote>
-        <figcaption class="rvw__by"><b>Beate S.</b><span>Google · november 2025 · om Janicke og Annette</span></figcaption>
+        <blockquote class="rvw__q"><p>«Veldig bra kjøreskole! Flinke ansatte og veldig bra oppfølging og læring. Kan virkelig anbefales!»</p></blockquote>
+        <figcaption class="rvw__by"><b>Linn H.</b><span>Google · juni 2026</span></figcaption>
       </figure>
       <figure class="card rvw__c rv" style="--rv-i:1">
         <div class="rvw__stars" role="img" aria-label="5 av 5 stjerner"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
-        <blockquote class="rvw__q"><p>«Eg er veldig fornøyd med Terje Solbakken trafikkskole og kjørelærer Rune Berteussen. Det har vært god informasjon, og tilpasset opplæring etter mine behov.»</p></blockquote>
-        <figcaption class="rvw__by"><b>Tove O.</b><span>Google · november 2025 · om Rune</span></figcaption>
+        <blockquote class="rvw__q"><p>«Utrolig dyktige lærere, mindre enn 1 mnd fra første kjøretime til oppkjøring med meget bestått. Anbefales på det sterkeste!»</p></blockquote>
+        <figcaption class="rvw__by"><b>Otto F.</b><span>Google · mai 2025</span></figcaption>
       </figure>
       <figure class="card rvw__c rv" style="--rv-i:2">
         <div class="rvw__stars" role="img" aria-label="5 av 5 stjerner"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
-        <blockquote class="rvw__q"><p>«Det har vært fantastisk lærerikt, kjørelæreren min Lise har vært ekstremt flink og hjulpet meg godt til å tilpasse og gjøre meg selv bedre på det som har trengt.»</p></blockquote>
-        <figcaption class="rvw__by"><b>Nicolas M.</b><span>Google · juni 2026 · om Lise</span></figcaption>
+        <blockquote class="rvw__q"><p>«Veldig god forståelse over kjøringen din. Var lett å ha med å gjøre både med avtaling om kjøretimer og under kjøringen. Vil anbefale.»</p></blockquote>
+        <figcaption class="rvw__by"><b>Tyr E.</b><span>Google · august 2026</span></figcaption>
       </figure>
     </div>
+    <p class="rvw__src">Utvalgte Google-omtaler fra elever hos søsterskolen vår i Bergen.</p>
   </div>
 </section>
 
